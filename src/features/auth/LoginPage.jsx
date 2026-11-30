@@ -47,7 +47,7 @@ export default function LoginPage({ onLogin }) {
           </ul>
         </div>
 
-        <div className="brand-foot">Versi Aplikasi v1.0.0 • Universitas Esa Unggul Kelompok 7</div>
+        <div className="brand-foot">Versi Aplikasi v1.0.0 • Universitas Esa Unggul Kelompok 2</div>
       </section>
 
       <section className="login-form-side">

@@ -28,7 +28,7 @@ export default function Sidebar({ items, tab, onSelect }) {
 
       <div className="sidebar-foot muted xs">
         <div>PresenTech v1.0.0</div>
-        <div>Universitas Esa Unggul • Kelompok 7</div>
+        <div>Universitas Esa Unggul • Kelompok 2</div>
       </div>
     </aside>
   );
