@@ -101,7 +101,7 @@ export default function LoginPage({ onLogin }) {
             <Fingerprint size={22} /> Masuk Cepat Biometrik
           </button>
 
-          <p className="login-copy xs muted">Hak Cipta Terlindungi © 2025 PresenTech Mobile Platform</p>
+          <p className="login-copy xs muted">Hak Cipta Terlindungi © 2026 PresenTech Team</p>
         </div>
       </section>
     </div>
