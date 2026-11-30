@@ -1,6 +1,6 @@
 # PresenTech (React + Vite)
 
-Port dari aplikasi Flutter PresenTech (Workforce Time & Attendance System).
+Port dari aplikasi Flutter PresenTech (Workforce Time & Attendance System), dengan layout web desktop.
 
 ## Menjalankan
 
@@ -21,13 +21,13 @@ src/
 │   ├── colors.js               ← app_colors.dart
 │   ├── Toast.jsx               ← snackbar.dart (showAppMessage → useToast())
 │   └── clock.jsx               ← live_clock.dart (jam WIB, formatJam, formatTanggal)
-├── shared/                     ← shared/widgets (AppCard, StatusPill, TopBar, FieldLabel, Dialog, TextInput)
+├── shared/                     ← shared/widgets (AppCard, StatusPill, FieldLabel, Dialog, TextInput, Logo)
 └── features/
-    ├── auth/        LoginPage
-    ├── shell/       MainShell  (bottom navigation + state check-in/out & filter riwayat)
+    ├── auth/        LoginPage (split-screen)
+    ├── shell/       MainShell, Sidebar, Header  (navigasi + state check-in/out & filter riwayat)
     ├── home/        HomePage, StatCard, MiniHistoryCard, TimeInfo
     ├── attendance/  AttendancePage, GeofenceMap (SVG), DataChip, ConfirmDialog
-    ├── history/     HistoryPage, HistoryCard, SummaryBox
+    ├── history/     HistoryPage, HistoryTable, SummaryBox
     └── profile/     ProfilePage, ProfileRow
 ```
 

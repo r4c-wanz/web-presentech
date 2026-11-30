@@ -1,3 +1,3 @@
-export default function AppCard({ children, style }) {
-  return <div className="card" style={style}>{children}</div>;
+export default function AppCard({ children, className = '', style }) {
+  return <div className={`card ${className}`} style={style}>{children}</div>;
 }

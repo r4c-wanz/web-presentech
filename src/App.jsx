@@ -7,11 +7,9 @@ export default function App() {
   const [loggedIn, setLoggedIn] = useState(false);
   return (
     <ToastProvider>
-      <div className="app">
-        {loggedIn
-          ? <MainShell onLogout={() => setLoggedIn(false)} />
-          : <LoginPage onLogin={() => setLoggedIn(true)} />}
-      </div>
+      {loggedIn
+        ? <MainShell onLogout={() => setLoggedIn(false)} />
+        : <LoginPage onLogin={() => setLoggedIn(true)} />}
     </ToastProvider>
   );
 }

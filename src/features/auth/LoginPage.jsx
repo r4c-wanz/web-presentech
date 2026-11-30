@@ -1,10 +1,16 @@
 import { useState } from 'react';
-import { Building2, Contact, Eye, EyeOff, Fingerprint, Lock, LogIn } from 'lucide-react';
-import { C, t } from '../../core/colors.js';
+import { Clock, Contact, Eye, EyeOff, Fingerprint, History, Lock, LogIn, MapPin } from 'lucide-react';
+import { C } from '../../core/colors.js';
 import { useToast } from '../../core/Toast.jsx';
 import FieldLabel from '../../shared/FieldLabel.jsx';
+import Logo from '../../shared/Logo.jsx';
 import TextInput from '../../shared/TextInput.jsx';
-import { Gap } from '../../shared/layout.jsx';
+
+const FEATURES = [
+  { icon: MapPin, text: 'Validasi lokasi dengan geofence GPS' },
+  { icon: Clock, text: 'Jam kerja tercatat dalam zona waktu WIB' },
+  { icon: History, text: 'Rekap riwayat presensi secara digital' },
+];
 
 export default function LoginPage({ onLogin }) {
   const toast = useToast();
@@ -15,78 +21,89 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <div className="login">
-      <div className="login-inner">
-        <Gap h={34} />
-        <div className="logo"><Building2 size={30} color="#fff" strokeWidth={2.2} /></div>
-        <Gap h={12} />
-        <div style={{ ...t(25, C.navy, 800), textAlign: 'center' }}>PresenTech</div>
-        <Gap h={3} />
-        <div style={{ ...t(11, C.muted), textAlign: 'center' }}>Workforce Time &amp; Attendance System</div>
-        <Gap h={48} />
+      <section className="login-brand">
+        <svg className="login-grid" width="100%" height="100%" aria-hidden="true">
+          {[20, 40, 60, 80].map((p) => (
+            <g key={p} stroke="#fff" strokeOpacity="0.07" strokeWidth="1">
+              <line x1={`${p}%`} x2={`${p}%`} y1="0" y2="100%" />
+              <line x1="0" x2="100%" y1={`${p}%`} y2={`${p}%`} />
+            </g>
+          ))}
+          <circle cx="72%" cy="70%" r="150" fill="#fff" fillOpacity="0.05" stroke="#fff" strokeOpacity="0.25" strokeWidth="1.5" />
+          <circle cx="72%" cy="70%" r="5" fill="#35B9D8" />
+        </svg>
 
-        <FieldLabel>Email / NIK Karyawan</FieldLabel>
-        <TextInput
-          icon={Contact}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Contoh: 20240801254 atau email@perusahaan"
-        />
-        <Gap h={18} />
+        <div className="row gap12 brand-top">
+          <Logo size={44} inverted />
+          <span className="brand-name light">PresenTech</span>
+        </div>
 
-        <FieldLabel>Kata Sandi</FieldLabel>
-        <TextInput
-          icon={Lock}
-          type={obscure ? 'password' : 'text'}
-          value={pass}
-          onChange={(e) => setPass(e.target.value)}
-          placeholder="Masukkan kata sandi akun"
-          suffix={
-            <button className="icon-btn" type="button" aria-label={obscure ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi'} onClick={() => setObscure(!obscure)}>
-              {obscure ? <Eye size={19} color={C.muted} /> : <EyeOff size={19} color={C.muted} />}
+        <div className="brand-mid">
+          <h2>Workforce Time &amp; Attendance System</h2>
+          <ul>
+            {FEATURES.map(({ icon: Icon, text }) => (
+              <li key={text}><Icon size={18} /> {text}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="brand-foot">Versi Aplikasi v1.0.0 • Universitas Esa Unggul Kelompok 7</div>
+      </section>
+
+      <section className="login-form-side">
+        <div className="login-form">
+          <h1>Masuk ke akun Anda</h1>
+          <p className="muted">Gunakan NIK atau email karyawan untuk melanjutkan.</p>
+
+          <FieldLabel>Email / NIK Karyawan</FieldLabel>
+          <TextInput
+            icon={Contact}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Contoh: 20240801254 atau email@perusahaan"
+          />
+
+          <div style={{ height: 20 }} />
+          <FieldLabel>Kata Sandi</FieldLabel>
+          <TextInput
+            icon={Lock}
+            type={obscure ? 'password' : 'text'}
+            value={pass}
+            onChange={(e) => setPass(e.target.value)}
+            placeholder="Masukkan kata sandi akun"
+            suffix={
+              <button className="icon-btn" type="button" aria-label={obscure ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi'} onClick={() => setObscure(!obscure)}>
+                {obscure ? <Eye size={19} color={C.muted} /> : <EyeOff size={19} color={C.muted} />}
+              </button>
+            }
+          />
+
+          <div className="row between" style={{ margin: '14px 0 22px' }}>
+            <label className="row gap8 sm muted" style={{ cursor: 'pointer' }}>
+              <input type="checkbox" className="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+              Ingat Saya
+            </label>
+            <button className="link-btn" type="button" onClick={() => toast('Hubungi administrator HR untuk reset kata sandi.')}>
+              Lupa Kata Sandi?
             </button>
-          }
-        />
-        <Gap h={10} />
+          </div>
 
-        <div className="row">
-          <label className="row" style={{ cursor: 'pointer', gap: 8 }}>
-            <input type="checkbox" className="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-            <span style={t(11, C.muted)}>Ingat Saya</span>
-          </label>
-          <div className="grow" />
-          <button className="btn btn-text" type="button" onClick={() => toast('Hubungi administrator HR untuk reset kata sandi.')}>
-            <span style={t(11, C.navy, 700)}>Lupa Kata Sandi?</span>
+          <button className="btn btn-filled btn-lg" onClick={onLogin}>
+            <LogIn size={18} /> Masuk ke PresenTech
           </button>
+
+          <div className="or-divider"><span>ATAU</span></div>
+
+          <button
+            className="btn btn-outlined btn-lg btn-soft"
+            onClick={() => toast('Fitur biometrik akan tersedia setelah autentikasi perangkat dikonfigurasi.')}
+          >
+            <Fingerprint size={22} /> Masuk Cepat Biometrik
+          </button>
+
+          <p className="login-copy xs muted">Hak Cipta Terlindungi © 2025 PresenTech Mobile Platform</p>
         </div>
-        <Gap h={12} />
-
-        <button className="btn btn-filled" style={{ height: 49, borderRadius: 11, fontWeight: 700 }} onClick={onLogin}>
-          <LogIn size={18} /> Masuk ke PresenTech
-        </button>
-        <Gap h={18} />
-
-        <div className="row" style={{ gap: 12 }}>
-          <div className="grow" style={{ height: 1, background: C.line }} />
-          <span style={t(10, C.muted)}>ATAU</span>
-          <div className="grow" style={{ height: 1, background: C.line }} />
-        </div>
-        <Gap h={18} />
-
-        <button
-          className="btn btn-outlined"
-          style={{ height: 48, borderRadius: 11, background: '#F4FAFB', fontWeight: 600 }}
-          onClick={() => toast('Fitur biometrik akan tersedia setelah autentikasi perangkat dikonfigurasi.')}
-        >
-          <Fingerprint size={22} color={C.navy} /> Masuk Cepat Biometrik
-        </button>
-        <Gap h={70} />
-
-        <div style={{ padding: 12, background: '#F7FAFC', textAlign: 'center' }}>
-          <div style={t(9, C.muted)}>Versi Aplikasi v1.0.0 • Universitas Esa Unggul Kelompok 7</div>
-          <Gap h={4} />
-          <div style={t(8, C.muted)}>Hak Cipta Terlindungi © 2025 PresenTech Mobile Platform</div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
